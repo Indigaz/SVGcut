@@ -32,7 +32,10 @@ All notable changes to this project are documented in this file.
   "SVGcut+" with a scissors icon; the browser tab title and the
   default project name read "SVGcut+" as well (previously "New
   project"). The banner is theme-aware and the sidebars' scroll
-  allowance accounts for its height.
+  allowance accounts for its height. The project-name label that sat
+  above the Messages pane was removed as duplicating the banner; the
+  unsaved-changes marker (`*`) remains, and the default name is now a
+  single constant (DEFAULT_PROJECT_NAME) in ProjectViewModel.
 + The theme toggle button carries a readable text label ("Light" /
   "Dark") next to its sun/moon icon, updated with the theme.
 

@@ -32,6 +32,12 @@ const LOCAL_PROJECTS_AREA = "svgcut";
 const DEFAULTS_PROJECT = "defaults";
 
 /**
+ * The name given to new projects; the same name the application uses
+ * for its branding in the page banner.
+ */
+const DEFAULT_PROJECT_NAME = "SVGcut+";
+
+/**
  * View model that handles projects
  * @extends ViewModel
  */
@@ -50,12 +56,13 @@ export class ProjectViewModel extends ViewModel {
   unitConverter = undefined;
 
   /**
-   * Local storage key / file basename to load/save project.
-   * When the App starts up it will try to load this project.
+   * The name of the current project; a new project starts out as
+   * DEFAULT_PROJECT_NAME. This is also the local storage key / file
+   * basename used to load/save the project. When the App starts up it
+   * will try to load this project.
    * @member {observable.<string>}
    */
-  projectName = ko.observable(
-    document.getElementById("ProjectName").textContent);
+  projectName = ko.observable(DEFAULT_PROJECT_NAME);
 
   /**
    * When loading from the browser, the projectName is selected from
@@ -346,7 +353,7 @@ export class ProjectViewModel extends ViewModel {
       App.emptySVG();
       for (const model of Object.keys(App.models))
         App.models[model].reset();
-      this.projectName("SVGcut+");
+      this.projectName(DEFAULT_PROJECT_NAME);
       this.loadDefaults();
       //console.debug("Started new project");
     });
@@ -414,7 +421,7 @@ export class ProjectViewModel extends ViewModel {
     if (json.projectName && json.projectName !== DEFAULTS_PROJECT)
       this.updateObservable(json, 'projectName');
     else
-      this.projectName("SVGcut+");
+      this.projectName(DEFAULT_PROJECT_NAME);
   }
 }
 
