@@ -19,6 +19,16 @@ SVGcut is tested with Firefox 134.0.0, Inkscape 1.4, Candle2, and a
 SainSmart Genmitsu 3018-PRO Router. If you want to contribute to
 development, see [DEVELOPING](DEVELOPING.md).
 
+## Appearance
+
+SVGcut has light and dark themes. On first use it follows your
+browser/system colour scheme preference; use the theme toggle button at
+the right of the toolbar to switch manually, and your choice is
+remembered in this browser. The drawing surface stays light in both
+themes (like a sheet of paper on a desk), so imported artwork - which
+is usually black strokes on white - remains visible whatever theme the
+chrome is using.
+
 ## Preparing your SVG
 
 To prepare your SVG, make sure you draw you it at the size that you want your

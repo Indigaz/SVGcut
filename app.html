@@ -5,12 +5,30 @@
   <meta charset="utf-8">
   <link rel="icon" href="images/favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
 
   <title>SVGcut</title>
 
+  <script>
+    // Apply the stored (or system) colour theme before the first paint,
+    // so that dark-mode users do not get a flash of the light theme.
+    // The full theme logic, including the toolbar toggle, lives in
+    // src/Theme.js; this only needs to run early.
+    (() => {
+      try {
+        const saved = localStorage.getItem("svgcut-theme");
+        const dark = (saved === "dark" || saved === "light")
+          ? saved === "dark"
+          : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute(
+          "data-bs-theme", dark ? "dark" : "light");
+      } catch (e) {
+        // Storage or matchMedia unavailable; leave the default light theme.
+      }
+    })();
+  </script>
+
   <link href="node_modules/bootstrap/dist/css/bootstrap.css" rel="stylesheet">
-  <link href="node_modules/bootstrap-slider/dist/css/bootstrap-slider.css"
-        rel="stylesheet">
   <link href="css/SVGcut.css" rel="stylesheet">
   <script type="importmap">
     {
@@ -27,7 +45,6 @@
   <script src="node_modules/knockout.validation/dist/knockout.validation.js">
   </script>
   <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
-  <script src="node_modules/bootstrap-slider/dist/bootstrap-slider.js"></script>
   <script src="node_modules/clipper-lib/clipper.js"></script>
   <script src="node_modules/file-saver/dist/FileSaver.js"></script>
   <script type="module" src="./src/browser.js"></script>
@@ -42,7 +59,7 @@
         <div class="modal-header">
           <h5 class="modal-title" id="SimModalTitle">Simulation</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"
-                  aria-label="Close" />
+                  aria-label="Close" ></button>
         </div>
         <div class="modal-body">
           <table width="100%">
@@ -57,7 +74,7 @@
           </table>
           <input id="TimeControl" class="form-range" type="range"
                  min="0" max="1000" value="0" />
-          <canvas id="SimulationCanvas" />
+          <canvas id="SimulationCanvas" ></canvas>
           <ul>
             <li>Use mouse to rotate view</li>
             <li>Use slider control to set simulation time</li>
@@ -75,18 +92,18 @@
         <div class="modal-header">
           <h5 class="modal-title" id="SpaModalTitle">Save Project As</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"
-                  aria-label="Close"/>
+                  aria-label="Close"></button>
         </div>
         <div class="modal-body">
           <label for="SpName">Name</label>
-          <input id="SpName" data-bind="value:projectName" />
+          <input class="form-control" id="SpName" data-bind="value:projectName" />
           <label for="SpTemplate">Template only</label>
-          <input id="SpTemplate" type="checkbox"
+          <input class="form-check-input" id="SpTemplate" type="checkbox"
                  data-bind="checked:templateOnly" />
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-primary"
-                  data-bind="click:saveProjectInBrowser,enabled: ">
+                  data-bind="click:saveProjectInBrowser">
             In Browser
           </button>
           <button type="button" class="btn btn-primary"
@@ -106,18 +123,18 @@
         <div class="modal-header">
           <h4 class="modal-title" id="LpfbModalTitle">Open Project</h4>
           <button type="button" class="btn-close" data-bs-dismiss="modal"
-                  aria-label="Close"/>
+                  aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          <p data-bind="text:getBrowserProjectsList()"/>
+          <p data-bind="text:browserProjectsMessage"></p>
           <p>Select Project:
-            <select id="SelectProject"
+            <select class="form-select" id="SelectProject"
                     data-bind="options:browserProjects,value:selectedProject">
             </select>
           </p>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-primary"
+          <button type="button" class="btn btn-outline-danger"
                   data-bind="click:gotoDeleteBrowserProject">
             &#128465;
           </button>
@@ -133,34 +150,34 @@
   <div class="modal fade" id="DeleteProjectFromBrowserModal"
        role="dialog" aria-labelledby="DpfbModalLabel" aria-hidden="true">
     <!-- Bound to ProjectViewModel  -->
-    <div class="modal-dialog alert-danger">
+    <div class="modal-dialog">
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title" id="DpfbModalLabel">Delete Project</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"
-                  aria-label="Close"/>
+                  aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          Delete "<b><span data-bind="text: projectName"></span></b>"?
+          Delete "<b><span data-bind="text: selectedProject"></span></b>"?
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-primary"
+          <button type="button" class="btn btn-outline-danger"
                   data-bind="click: deleteProjectFromBrowser">
-            &#128465;</button>
+            &#128465; Delete</button>
         </div>
       </div>
     </div>
   </div>
 
   <div class="modal fade" id="ViewGcodeModal" tabindex="-1" role="dialog"
-       aria-hidden="true" arial-labelledby="VgcModalTitle">
+       aria-hidden="true" aria-labelledby="VgcModalTitle">
     <!-- Bound to GcodeGenerationViewModel -->
     <div class="modal-dialog" role="document">
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title" id="VgcModalTitle">GCODE</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"
-                  aria-label="Close"/>
+                  aria-label="Close"></button>
         </div>
         <div class="modal-body">
           <div id="GcodeTextView" data-bind="text: gcodeS">
@@ -171,20 +188,20 @@
   </div>
 
   <div class="modal fade" id="ConfirmDataLossModal" tabindex="-1" role="dialog"
-       aria-hidden="true" arial-labelledby="CdlModalTitle">
+       aria-hidden="true" aria-labelledby="CdlModalTitle">
     <!-- Bound to ProjectViewModel -->
     <div class="modal-dialog" role="document">
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title" id="CdlModalTitle">Confirm Data Loss</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"
-                  aria-label="Back"/>
+                  aria-label="Close"></button>
         </div>
         <div class="modal-body">
           <p>Are you sure you are happy to lose changes?</p>
           <button type="button" class="btn btn-primary"
                   data-bind="click: dataLossConfirmed">Yes</button>
-          <button type="button" class="btn btn-primary"
+          <button type="button" class="btn btn-outline-secondary"
                   data-bind="click: dataLossRejected">No</button>
         </div>
       </div>
@@ -232,12 +249,12 @@
                   <div class="card-list-cell enable">
                     <input id="OpEnabled" type="checkbox"
                            data-bind="checked:enabled"
-                           class="hover-help" />
+                           class="hover-help form-check-input" />
                   </div>
                   <div class="card-list-cell">
                     <select id="OpOperation"
                             data-bind="options:availableOperations,optionsText:function(op){return longOpName(op);},value:operation"
-                            class="hover-help">
+                            class="hover-help form-select">
                     </select>
                   </div>
                   <div class="card-list-cell">
@@ -245,10 +262,10 @@
                            type="number"
                            step="any"
                            data-bind="value:cutDepth"
-                           class="hover-help" />
+                           class="hover-help form-control" />
                   </div>
                   <div class="card-list-cell">
-                    <label class="control-label">
+                    <label>
                       <span data-bind="text: App.models.Project.units"></span>
                     </label>
                   </div>
@@ -256,24 +273,24 @@
                 <table class="detail-table" data-bind="visible:showDetail">
                   <tr>
                     <td>
-                      <label for="OpName" class="control-label">
+                      <label for="OpName">
                         Name
                       </label>
                     </td>
                     <td>
-                      <input id="OpName" data-bind="value:name" />
+                      <input class="form-control" id="OpName" data-bind="value:name" />
                     </td>
                     <td><button name="OpName"
                                 class="helper">&#9432;</button></td>
                   </tr>
                   <tr>
                     <td>
-                      <label for="OpCombine" class="control-label">
+                      <label for="OpCombine">
                         Combine
                       </label>
                     </td>
                     <td>
-                      <select id="OpCombine"
+                      <select class="form-select" id="OpCombine"
                               data-bind="value:combineOp">
                         <option value="Group">Group</option>
                         <option value="Union">Union</option>
@@ -287,12 +304,12 @@
                   </tr>
                   <tr data-bind="visible:needs().offset">
                     <td>
-                      <label for="OpOffset" class="control-label">
+                      <label for="OpOffset">
                         Offset
                       </label>
                     </td>
                     <td>
-                      <select id="OpOffset"
+                      <select class="form-select" id="OpOffset"
                               data-bind="value:offset">
                         <option value="On">On</option>
                         <option value="Inside">Inside</option>
@@ -304,12 +321,12 @@
                   </tr>
                   <tr data-bind="visible:needs().strategy">
                     <td>
-                      <label for="OpStrategy" class="control-label">
+                      <label for="OpStrategy">
                         Pocket Strategy
                       </label>
                     </td>
                     <td>
-                      <select id="OpStrategy"
+                      <select class="form-select" id="OpStrategy"
                               data-bind="value:strategy">
                         <option value="Annular">Annular</option>
                         <option value="XRaster">H Raster</option>
@@ -321,12 +338,12 @@
                   </tr>
                   <tr data-bind="visible:needs().direction">
                     <td>
-                      <label for="OpDirection" class="control-label">
+                      <label for="OpDirection">
                         Direction
                       </label>
                     </td>
                     <td>
-                      <select id="OpDirection"
+                      <select class="form-select" id="OpDirection"
                               data-bind="value:direction">
                         <option value="Conventional">Conventional</option>
                         <option value="Climb">Climb</option>
@@ -337,12 +354,12 @@
                   </tr>
                   <tr data-bind="visible:(needs().margin && offset()!=='On')">
                     <td>
-                      <label for="OpMargin" class="control-label">
+                      <label for="OpMargin">
                         Margin
                       </label>
                     </td>
                     <td>
-                      <input id="OpMargin"
+                      <input class="form-control" id="OpMargin"
                              type="number"
                              step="any"
                              data-bind="value:margin" />
@@ -353,12 +370,12 @@
                   </tr>
                   <tr data-bind="visible:needs().spacing">
                     <td>
-                      <label for="OpSpacing" class="control-label">
+                      <label for="OpSpacing">
                         Spacing
                       </label>
                     </td>
                     <td>
-                      <input id="OpSpacing"
+                      <input class="form-control" id="OpSpacing"
                              type="number"
                              step="any"
                              data-bind="value:spacing" />
@@ -369,12 +386,12 @@
                   </tr>
                   <tr data-bind="visible:(needs().width)">
                     <td>
-                      <label for="OpWidth" class="control-label">
+                      <label for="OpWidth">
                         Width
                       </label>
                     </td>
                     <td>
-                      <input id="OpWidth"
+                      <input class="form-control" id="OpWidth"
                              type="number"
                              step="any"
                              data-bind="value:width" />
@@ -385,12 +402,12 @@
                   </tr>
                   <tr data-bind="visible:needs().ramp">
                     <td>
-                      <label for="OpRamp" class="control-label">
+                      <label for="OpRamp">
                         Ramp In
                       </label>
                     </td>
                     <td>
-                      <input id="OpRamp" type="checkbox"
+                      <input class="form-check-input" id="OpRamp" type="checkbox"
                              data-bind="checked:ramp" />
                     </td>
                     <td><button name="OpRamp"
@@ -398,12 +415,12 @@
                   </tr>
                   <tr data-bind="visible:needs().passDepth">
                     <td>
-                      <label for="OpPassDepth" class="control-label">
+                      <label for="OpPassDepth">
                         Pass Depth
                       </label>
                     </td>
                     <td>
-                      <input id="OpPassDepth" type="number"
+                      <input class="form-control" id="OpPassDepth" type="number"
                              step="any"
                              data-bind="value:passDepth" />
                       <span data-bind="text:App.models.Project.units"></span>
@@ -413,12 +430,12 @@
                   </tr>
                   <tr data-bind="visible:(needs().stepOver && offset()!=='On')">
                     <td>
-                      <label for="OpStepOver" class="control-label">
+                      <label for="OpStepOver">
                         Step Over
                       </label>
                     </td>
                     <td>
-                      <input id="OpStepOver"
+                      <input class="form-control" id="OpStepOver"
                              type="number"
                              step="any"
                              min="1"
@@ -430,11 +447,11 @@
                   </tr>
                   <tr>
                     <td>
-                      <label for="OpCutRate" class="control-label">
+                      <label for="OpCutRate">
                         Cut Rate</label>
                     </td>
                     <td>
-                      <input id="OpCutRate"
+                      <input class="form-control" id="OpCutRate"
                              type="number"
                              step="any"
                              min="1"
@@ -446,12 +463,12 @@
                   </tr>
                   <tr>
                     <td>
-                      <label for="OpRPM" class="control-label">
+                      <label for="OpRPM">
                         Spindle Speed
                       </label>
                     </td>
                     <td>
-                      <input id="OpRPM"
+                      <input class="form-control" id="OpRPM"
                              type="number"
                              step="10"
                              min="0"
@@ -462,18 +479,18 @@
                   </tr>
                   <tr>
                     <td colspan="2">
-                      <button id="PromoteOperation" href="#"
+                      <button id="PromoteOperation"
                               class="btn btn-primary btn-sm"
                               data-bind="click:promoteOperation">
                         &DoubleUpArrow;
                       </button>
-                      <button id="DemoteOperation" href="#"
+                      <button id="DemoteOperation"
                               class="btn btn-primary btn-sm"
                               data-bind="click:demoteOperation">
                         &DoubleDownArrow;
                       </button>
-                      <button id="DeleteOperation" href="#"
-                              class="btn btn-primary btn-sm"
+                      <button id="DeleteOperation"
+                              class="btn btn-outline-danger btn-sm"
                               data-bind="click:removeOperation">
                         &#128465;
                       </button>
@@ -500,11 +517,11 @@
               <table class="card-table">
                 <tr>
                   <td>
-                    <label for="TabsMaxCutDepth" class="control-label">
+                    <label for="TabsMaxCutDepth">
                       Tab Depth</label>
                   </td>
                   <td>
-                    <input id="TabsMaxCutDepth"
+                    <input class="form-control" id="TabsMaxCutDepth"
                            type="number"
                            step="any"
                            data-bind="value:maxCutDepth">
@@ -531,7 +548,7 @@
                   <div class="card-list-cell enable">
                     <input id="TabEnabled" type="checkbox"
                            data-bind="checked: enabled"
-                           class="hover-help" />
+                           class="hover-help form-check-input" />
                   </div>
                   <div class="card-list-cell">
                     <input id="TabMargin"
@@ -539,11 +556,11 @@
                            step="any"
                            min="0"
                            data-bind="value:margin"
-                           class="hover-help" />
+                           class="hover-help form-control" />
                   </div>
                   <div class="card-list-cell">
                     <button id="DeleteTabs"
-                            class="btn btn-primary btn-sm hover-help"
+                            class="btn btn-outline-danger btn-sm hover-help"
                             data-bind="click:removeTab">
                       &#128465;
                     </button>
@@ -568,12 +585,12 @@
               <table class="card-table">
                 <tr>
                   <td>
-                    <label for="GcodeUnits" class="control-label">
+                    <label for="GcodeUnits">
                       Units
                     </label>
                   </td>
                   <td colspan="2">
-                    <select id="GcodeUnits"
+                    <select class="form-select" id="GcodeUnits"
                             data-bind="value:units">
                       <option>mm</option>
                       <option>inch</option>
@@ -584,12 +601,12 @@
                 </tr>
                 <tr>
                   <td>
-                    <label for="GcodeOrigin" class="control-label">
+                    <label for="GcodeOrigin">
                       Origin
                     </label>
                   </td>
                   <td colspan="2">
-                    <select id="GcodeOrigin"
+                    <select class="form-select" id="GcodeOrigin"
                             data-bind="value:origin">
                       <option value="SVG page">SVG page</option>
                       <option value="Bounding box">Bounding box</option>
@@ -601,17 +618,17 @@
                 </tr>
                 <tr>
                   <td>
-                    <label for="GcodeExtraOffsetX" class="control-label">
+                    <label for="GcodeExtraOffsetX">
                       Origin Offset</label>
                   </td>
                   <td>
-                    <input id="GcodeExtraOffsetX"
+                    <input class="form-control" id="GcodeExtraOffsetX"
                            type="number"
                            step="any"
                            data-bind="value:extraOffsetX" />
                   </td>
                   <td>
-                    <input id="GcodeExtraOffsetY"
+                    <input class="form-control" id="GcodeExtraOffsetY"
                            type="number"
                            step="any"
                            data-bind="value:extraOffsetY" />
@@ -628,11 +645,11 @@
                 </tr>
                 <tr>
                   <td colspan="2">
-                    <label for="GcodeReturn00" class="control-label">
+                    <label for="GcodeReturn00">
                       Finish at work origin</label>
                   </td>
                   <td>
-                    <input id="GcodeReturn00" type="checkbox"
+                    <input class="form-check-input" id="GcodeReturn00" type="checkbox"
                            data-bind="checked: returnHome" />
                   </td>
                   <td><button name="GcodeReturn00"
@@ -655,28 +672,27 @@
                  id="ProjectDropdown"
                  data-bs-toggle="dropdown"
                  data-bs-auto-close="outside"
-                 data-toggle="collapse"
                  aria-expanded="false">
-                File<strong class="caret"></strong>
+                File
               </a>
               <ul class="dropdown-menu"
-                  aria-labelledby="projectDropdown">
-                <li class="dropdown-item">
-                  <a href="#" class="nav-link close-on-click"
+                  aria-labelledby="ProjectDropdown">
+                <li>
+                  <a href="#" class="dropdown-item close-on-click"
                      data-bind="click:newProject">
                     New Project
                   </a>
                 </li>
-                <li class="dropdown-item dropend">
-                  <a href="#" id="OpenMenu" class="nav-link dropdown-toggle"
+                <li class="dropend">
+                  <a href="#" id="OpenMenu" class="dropdown-item dropdown-toggle"
                      data-bs-toggle="dropdown" aria-expanded="false">
                     Open Project
                   </a>
                   <ul class="dropdown-menu" aria-labelledby="OpenMenu">
-                    <li class="dropdown-item">
+                    <li>
                       <a href="#"
                          id="ChooseProjectFile"
-                         class="nav-link close-on-click">
+                         class="dropdown-item close-on-click">
                         ... from File
                         <input id="ChosenProjectFile"
                                type="file"
@@ -684,34 +700,34 @@
                                accept=".svgcut">
                       </a>
                     </li>
-                    <li class="dropdown-item">
-                      <a href="#" class="nav-link close-on-click open-modal"
+                    <li>
+                      <a href="#" class="dropdown-item close-on-click open-modal"
                          data-bind="click:()=>App.showModal('LoadProjectFromBrowserModal')">
                         ... from Browser
                       </a>
                     </li>
                   </ul>
                 </li> <!-- /open submenu -->
-                <li class="dropdown-item change-activated disabled">
+                <li>
                   <a href="#"
-                     class="nav-link close-on-click open-modal"
+                     class="dropdown-item close-on-click open-modal change-activated disabled"
                      data-bind="click:()=> App.showModal('SaveProjectModal')">
                     Save Project
                   </a>
                 </li>
-                <li class="dropdown-item">
+                <li>
                   <a href="#"
                      id="ChooseImportSVGFile"
-                     class="nav-link close-on-click">
+                     class="dropdown-item close-on-click">
                     Import SVG File
                     <input type="file" style="display:none"
                            accept=".svg,image/svg+xml"
                            id="ChosenImportSVGFile" multiple>
                   </a>
                 </li>
-                <li class="dropdown-item">
+                <li>
                   <a href="#"
-                     class="nav-link close-on-click disabled gcode-activated"
+                     class="dropdown-item close-on-click disabled gcode-activated"
                      data-bind="click:saveGcodeInFile">
                     Save Gcode
                   </a>
@@ -724,42 +740,42 @@
                  class="nav-link dropdown-toggle"
                  id="ViewDropdown"
                  data-bs-toggle="dropdown">
-                View<strong class="caret"></strong>
+                View
               </a>
               <ul class="dropdown-menu" aria-labelledby="ViewDropdown">
-                <li class="dropdown-item">
-                  <a href="#" class="nav-link"
+                <li>
+                  <a href="#" class="dropdown-item"
                      data-bind="click: App.zoomIn()">
                     Zoom In
                   </a>
                 </li>
-                <li class="dropdown-item">
-                  <a href="#" class="nav-link"
+                <li>
+                  <a href="#" class="dropdown-item"
                      data-bind="click: App.zoomOut()">
                     Zoom Out
                   </a>
                 </li>
-                <li class="dropdown-item">
-                  <a href="#" class="nav-link"
+                <li>
+                  <a href="#" class="dropdown-item"
                      data-bind="click: App.fitSVG()">
                     Fit
                   </a>
                 </li>
-                <li class="dropdown-item">
-                  <a href="#" class="nav-link disabled gcode-activated"
+                <li>
+                  <a href="#" class="dropdown-item disabled gcode-activated"
                      data-bind="click:()=>App.showModal('SimulationModal')">
                     Simulation
                   </a>
                 </li>
-                <li class="dropdown-item">
-                  <a href="#" class="nav-link disabled gcode-activated"
+                <li>
+                  <a href="#" class="dropdown-item disabled gcode-activated"
                      data-bind="click:()=>App.showModal('ViewGcodeModal')">
                     Gcode
                   </a>
                 </li>
-                <li class="dropdown-item">
-                  <a href="#" class="nav-link">
-                    <input id="HideSVG" type="checkbox"
+                <li>
+                  <a href="#" class="dropdown-item">
+                    <input class="form-check-input" id="HideSVG" type="checkbox"
                            data-bind="checked: App.hideSVG()" />
                     <label for="HideSVG">Hide SVG</label>
                   </a>
@@ -772,17 +788,17 @@
                  class="nav-link dropdown-toggle"
                  id="SelectDropdown"
                  data-bs-toggle="dropdown">
-                Select<strong class="caret"></strong>
+                Select
               </a>
               <ul class="dropdown-menu" aria-labelledby="SelectDropdown">
-                <li class="dropdown-item">
-                  <a href="#" class="nav-link"
+                <li>
+                  <a href="#" class="dropdown-item"
                      data-bind="click: App.models.Selection.selectAll()">
                     Select All
                   </a>
                 </li>
-                <li class="dropdown-item">
-                  <a href="#" class="nav-link"
+                <li>
+                  <a href="#" class="dropdown-item"
                      data-bind="click: App.models.Selection.clearSelection()">
                     Deselect
                   </a>
@@ -794,17 +810,16 @@
               <a href="#" class="nav-link dropdown-toggle"
                  data-bs-toggle="dropdown">
                 Units (<span id="PickedUnits">mm</span>)
-                <strong class="caret"></strong>
               </a>
               <ul class="dropdown-menu">
-                <li class="dropdown-item">
-                  <a href="#" class="nav-link pickedUnits"
+                <li>
+                  <a href="#" class="dropdown-item pickedUnits"
                      data-bind="click: () => units('mm')">
                     mm
                   </a>
                 </li>
-                <li class="dropdown-item">
-                  <a href="#" class="nav-link"
+                <li>
+                  <a href="#" class="dropdown-item"
                      data-bind="click: () => units('inch')">
                     inch
                   </a>
@@ -812,19 +827,35 @@
               </ul>
             </li>
 
-            <li id="SelectionCounts" class="nav-item"
-                style="display:table">
-              <div style="display:table-row">
-                <div style="display:table-cell">Selected paths:</div>
-                <div style="display:table-cell"
-                     data-bind="text: App.models.Selection.openSelected">
-                </div>
-                <div style="display:table-cell">open,</div>
-                <div style="display:table-cell"
-                     data-bind="text: App.models.Selection.closedSelected">
-                </div>
-                <div style="display:table-cell">closed</div>
-              </div>
+            <li id="SelectionCounts" class="nav-item">
+              <div>Selected paths:</div>
+              <div data-bind="text: App.models.Selection.openSelected"></div>
+              <div>open,</div>
+              <div data-bind="text: App.models.Selection.closedSelected"></div>
+              <div>closed</div>
+            </li>
+
+            <li class="nav-item ms-auto">
+              <button type="button" id="ThemeToggle"
+                      class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center"
+                      aria-pressed="false" aria-label="Toggle colour theme"
+                      title="Toggle light/dark theme">
+                <svg class="theme-icon-moon"
+                     xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                     viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                <svg class="theme-icon-sun"
+                     xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                     viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4"/>
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                </svg>
+              </button>
             </li>
           </ul>
         </nav> <!-- /Toolbar -->
@@ -877,12 +908,12 @@
               <table class="card-table">
                 <tr>
                   <td>
-                    <label for="ToolDiameter" class="control-label">
+                    <label for="ToolDiameter">
                       Diameter
                     </label>
                   </td>
                   <td>
-                    <input id="ToolDiameter"
+                    <input class="form-control" id="ToolDiameter"
                            type="number"
                            step="any"
                            data-bind="value:cutterDiameter" />
@@ -893,11 +924,11 @@
                 </tr>
                 <tr>
                   <td>
-                    <label for="ToolAngle" class="control-label">
+                    <label for="ToolAngle">
                       Angle</label>
                   </td>
                   <td>
-                    <input id="ToolAngle"
+                    <input class="form-control" id="ToolAngle"
                            type="number"
                            step="any"
                            data-bind="value:cutterAngle"/> &deg;
@@ -907,11 +938,11 @@
                 </tr>
                 <tr>
                   <td>
-                    <label for="ToolPassDepth"class="control-label">
+                    <label for="ToolPassDepth">
                       Pass Depth</label>
                   </td>
                   <td>
-                    <input id="ToolPassDepth"
+                    <input class="form-control" id="ToolPassDepth"
                            type="number"
                            step="any"
                            data-bind="value:passDepth"/>
@@ -921,11 +952,11 @@
                               class="helper">&#9432;</button></td>
                 </tr>
                 <tr>
-                  <td><label for="ToolStepOver" class="control-label">
+                  <td><label for="ToolStepOver">
                       Step Over</label>
                   </td>
                   <td>
-                    <input id="ToolStepOver"
+                    <input class="form-control" id="ToolStepOver"
                            type="number"
                            step="1"
                            min="1"
@@ -937,10 +968,10 @@
                 </tr>
                 <tr>
                   <td>
-                    <label for="ToolRapidRate" class="control-label">
+                    <label for="ToolRapidRate">
                       Rapid Rate</label>
                   </td><td>
-                    <input id="ToolRapidRate"
+                    <input class="form-control" id="ToolRapidRate"
                            type="number"
                            step="any"
                            min="1"
@@ -952,11 +983,11 @@
                 </tr>
                 <tr>
                   <td>
-                    <label for="ToolPlungeRate" class="control-label">
+                    <label for="ToolPlungeRate">
                       Plunge Rate</label>
                   </td>
                   <td>
-                    <input id="ToolPlungeRate"
+                    <input class="form-control" id="ToolPlungeRate"
                            type="number"
                            step="any"
                            min="1"
@@ -968,11 +999,11 @@
                 </tr>
                 <tr>
                   <td>
-                    <label for="ToolCutRate" class="control-label">
+                    <label for="ToolCutRate">
                       Cut Rate</label>
                   </td>
                   <td>
-                    <input id="ToolCutRate"
+                    <input class="form-control" id="ToolCutRate"
                            type="number"
                            step="any"
                            min="1"
@@ -984,12 +1015,12 @@
                 </tr>
                 <tr>
                   <td>
-                    <label for="ToolRPM" class="control-label">
+                    <label for="ToolRPM">
                       Spindle Speed
                     </label>
                   </td>
                   <td>
-                    <input id="ToolRPM"
+                    <input class="form-control" id="ToolRPM"
                            type="number"
                            step="10"
                            min="0"
@@ -1027,11 +1058,11 @@
               <table class="card-table">
                 <tr>
                   <td>
-                    <label for="MaterialThickness" class="control-label">
+                    <label for="MaterialThickness">
                       Thickness</label>
                   </td>
                   <td>
-                    <input id="MaterialThickness"
+                    <input class="form-control" id="MaterialThickness"
                            type="number"
                            step="any"
                            min="0.001"
@@ -1044,11 +1075,11 @@
                 </tr>
                 <tr>
                   <td>
-                    <label for="MaterialZOrigin" class="control-label">
+                    <label for="MaterialZOrigin">
                       Z Origin</label>
                   </td>
                   <td>
-                    <select id="MaterialZOrigin"
+                    <select class="form-select" id="MaterialZOrigin"
                             data-bind="value:zOrigin">
                       <option value="Top">Top</option>
                       <option value="Bottom">Bottom</option>
@@ -1059,11 +1090,11 @@
                 </tr>
                 <tr>
                   <td>
-                    <label for="MaterialClearance" class="control-label">
+                    <label for="MaterialClearance">
                       Clearance</label>
                   </td>
                   <td>
-                    <input id="MaterialClearance"
+                    <input class="form-control" id="MaterialClearance"
                            type="number"
                            step="any"
                            min="0"
@@ -1094,11 +1125,11 @@
               <table class="card-table">
                 <tr>
                   <td>
-                    <label for="MinNumSegments" class="control-label">
+                    <label for="MinNumSegments">
                       Min Curve Segments</label>
                   </td>
                   <td>
-                    <input id="MinNumSegments"
+                    <input class="form-control" id="MinNumSegments"
                            type="number"
                            step="1"
                            min="2"
@@ -1109,12 +1140,12 @@
                 </tr>
                 <tr>
                   <td>
-                    <label for="MinSegmentLength" class="control-label">
+                    <label for="MinSegmentLength">
                       Min Segment Length
                     </label>
                   </td>
                   <td>
-                    <input id="MinSegmentLength"
+                    <input class="form-control" id="MinSegmentLength"
                            type="number"
                            step="any"
                            min="0.001"
@@ -1126,12 +1157,12 @@
                 </tr>
                 <tr>
                   <td>
-                    <label for="JoinType" class="control-label">
+                    <label for="JoinType">
                       Edge Join Type
                     </label>
                   </td>
                   <td>
-                    <select id="JoinType"
+                    <select class="form-select" id="JoinType"
                             data-bind="value:joinType">
 		              <option value="2">Mitred</option>
                       <option value="0">Square</option>
@@ -1143,12 +1174,12 @@
                 </tr>
                 <tr>
                   <td>
-                    <label for="MitreLimit" class="control-label">
+                    <label for="MitreLimit">
                       Mitre Limit
                     </label>
                   </td>
                   <td>
-                    <input id="MitreLimit"
+                    <input class="form-control" id="MitreLimit"
                            type="number"
                            step="1"
                            min="2"
@@ -1382,6 +1413,8 @@
       <span name="projectLoadError">Error reading project "$1".</span>
       <span name="projectSavedInBrowser">"$1" saved in the browser.</span>
       <span name="projectNotInBrowser">Project "$1" not found in the browser.</span>
+      <span name="projectDeletedFromBrowser">Project "$1" deleted from the browser.</span>
+      <span name="noProjectSelected">No project selected in the list.</span>
       <span name="passDepthTooSmall">Pass depth $1 &lt; 0. Will be set to 0.</span>
       <span name="cutDepthTooSmall">Operation "$1" has a cut depth which is &lt; 0. Will reset to 0.</span>
       <span name="noToolPaths">Operation "$1" doesn't generate any tool paths. Check that features are wider than the tool diameter.</span>

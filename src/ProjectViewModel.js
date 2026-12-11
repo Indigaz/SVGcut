@@ -80,9 +80,19 @@ export class ProjectViewModel extends ViewModel {
 
   /**
    * Dropdown for local storage keys to load projects from.
-   * @member {observable.<string>}
+   * @member {observable.<string[]>}
    */
   browserProjects = ko.observableArray([]);
+
+  /**
+   * Status message for the "Open Project" modal. Empty when there are
+   * projects to choose from, otherwise an explanation. Derived from
+   * browserProjects, so it refreshes whenever the list does.
+   * @member {observable.<string>}
+   */
+  browserProjectsMessage = ko.pureComputed(() =>
+    this.browserProjects().length === 0
+      ? "No projects found in the browser." : "");
 
   constructor() {
     super();
@@ -167,6 +177,15 @@ export class ProjectViewModel extends ViewModel {
 
     document.addEventListener(
       "PROJECT_CHANGED", () => this.projectChanged(true));
+
+    // Refresh the project list each time the "Open Project" modal is
+    // shown, so that projects saved during this session appear, and so
+    // that a stale selection cannot be loaded or deleted.
+    document.getElementById("LoadProjectFromBrowserModal")
+    .addEventListener("show.bs.modal", () => {
+      this.selectedProject(undefined);
+      this.getBrowserProjectsList();
+    });
   }
 
   /**
@@ -190,8 +209,10 @@ export class ProjectViewModel extends ViewModel {
     if (json) {
       this.browserProjects(Object.keys(JSON.parse(json)));
       return "";
-    } else
+    } else {
+      this.browserProjects([]);
       return "No projects found in the browser.";
+    }
   }
 
   /**
@@ -275,22 +296,39 @@ export class ProjectViewModel extends ViewModel {
    * button is pressed. Switches into the #DeleteProjectFromBrowserModal.
    */
   gotoDeleteBrowserProject() {
+    if (!this.selectedProject()) {
+      App.showAlert("noProjectSelected", "alert-warning");
+      return;
+    }
     App.hideModals();
     App.showModal(`DeleteProjectFromBrowserModal`);
   }
 
   /**
-   * Delete the chosen projects from browser local storage.
+   * Delete the chosen project from browser local storage.
    * Invoked from #DeleteProjectFromBrowserModal.
    */
   deleteProjectFromBrowser() {
     App.hideModals();
-
-    const json = JSON.parse(localStorage.getItem(LOCAL_PROJECTS_AREA));
-    const name = this.projectName();
+    const name = this.selectedProject();
+    if (!name) {
+      // Defensive: the modal path is guarded by gotoDeleteBrowserProject,
+      // but this method can also be invoked directly.
+      App.showAlert("noProjectSelected", "alert-warning");
+      return;
+    }
+    // The storage area may not exist yet if no project has ever been
+    // saved in this browser, so treat missing storage as empty.
+    const json = JSON.parse(localStorage.getItem(LOCAL_PROJECTS_AREA)) ?? {};
+    if (typeof json[name] === "undefined") {
+      App.showAlert("projectNotInBrowser", "alert-danger", name);
+      return;
+    }
     delete json[name];
     localStorage.setItem(LOCAL_PROJECTS_AREA, JSON.stringify(json, null, 1));
-    alert(`Deleted project "${name}" from the browser`, "alert-info");
+    this.selectedProject(undefined);
+    this.getBrowserProjectsList();
+    App.showAlert("projectDeletedFromBrowser", "alert-info", name);
   }
 
   /**

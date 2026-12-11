@@ -18,6 +18,12 @@ npm run doc
 ```
 You should be able to open `doc/index.html` through a local web server.
 
+Note: `npm install` fetches one dependency (`@flatten-js/core`) from a
+pinned git tag. npm 12 and later block git dependencies by default
+(`EALLOWGIT`); the `.npmrc` in the repository root sets
+`allow-git=root` to allow exactly the git dependencies declared in
+`package.json`.
+
 # Overview of the code
 `app.html` uses script tags to load most third-party dependencies.
 One of these dependencies is [knockout](https://knockoutjs.com/), an
@@ -37,6 +43,13 @@ within that element are used for displaying different aspects - input
 SVG, computed geometries, selection etc.
 
 The simulation is done in a canvas using WebGL. See `src/Simulation.js`.
+
+The light/dark theme is managed by `src/Theme.js`, which sets
+Bootstrap 5.3's `data-bs-theme` attribute on the document element and
+persists the user's choice in localStorage. A small inline script in
+`app.html` applies the theme before first paint to avoid a flash of
+the wrong theme. The theme is an application preference and is
+deliberately not part of saved projects.
 
 ## Flow of Control
 When an SVG file is imported, it is added to the DOM as a child <svg>

@@ -70,7 +70,7 @@ export class MaterialViewModel extends ViewModel {
     else
       return parseFloat(this.thickness()) + parseFloat(this.clearance());
   });
-  
+
   /**
    * The little picture at the top of the card
    * @member {observable.<SVGElement>}

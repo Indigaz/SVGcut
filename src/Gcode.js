@@ -384,18 +384,6 @@ export class Generator {
   #mapZ(z) { return z * this.zScale + this.topZ; }
 
   /**
-   * Map a CutPath point to Gcode coords
-   * @param {CutPoint} pt the point
-   * @return {CNC} the mapped point
-   */
-  #map(pt) {
-    const npt = new CNC({ x: this.#mapX(pt.X), y: this.#mapY(pt.Y) });
-    if (typeof pt.Z !== "undefined")
-      npt.Z = this.#mapZ(pt.Z);
-    return npt;
-  }
-
-  /**
    * Test if the tool is at the given point (2D)
    * @param {CutPoint} point in Cutpath coords
    * @return {boolean} wether the tool is at that point
@@ -403,7 +391,6 @@ export class Generator {
   #toolAt(pt) {
     if (this.last.x !== this.#mapX(pt.X) ||
         this.last.y !== this.#mapY(pt.Y)) {
-      //this.#rem(`${this.#map(pt).y},${this.#map(pt).y} != ${this.last.y},${this.last.y}`);
       return false;
     }
     return true;

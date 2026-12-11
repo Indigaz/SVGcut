@@ -17,6 +17,7 @@ import { SelectionViewModel } from "./SelectionViewModel.js";
 import { ApproximationViewModel } from "./ApproximationViewModel.js";
 import { ProjectViewModel } from "./ProjectViewModel.js";
 import { Simulation } from "./Simulation.js";
+import { Theme } from "./Theme.js";
 import { Rect } from "./Rect.js";
 import * as Gcode from "./Gcode.js";
 import * as SVG from "./SVG.js";
@@ -143,6 +144,16 @@ export class SVGcut {
   contentSVGGroup = document.getElementById("ContentSVGGroup");
 
   /**
+   * The light/dark theme manager. Instantiated for its side effects:
+   * it applies the saved (or system) theme, and wires up the toolbar
+   * toggle button. The theme is an application preference, not project
+   * data, so it is deliberately not part of the models map or of
+   * saved projects.
+   * @member {Theme}
+   */
+  theme = new Theme();
+
+  /**
    * Construct the SVGcut singleton. This is available throughout the code
    * via the global variable `App`.
    * @param {object} config currently unused, but might be needed again.
@@ -168,13 +179,15 @@ export class SVGcut {
     // bootstrap is a bit crap at submenus. If we want to close a menu
     // tree when an action is selected, we have to jump through some hoops.
     // Since our actions can be easily identified by classes we can use
-    // that to trigger a close.
+    // that to trigger a close. Only the File menu carries such actions,
+    // so closing it closes the whole menu tree.
     document
-    .querySelectorAll(".dropdown-item>.close-on-click")
+    .querySelectorAll(".close-on-click")
     .forEach(el => el.addEventListener("click", () => {
-      const nel = document.querySelectorAll(
-        ".dropdown-toggle[data-toggle='collapse']");
-      nel.forEach(e => bootstrap.Dropdown.getInstance(e).hide());
+      const toggle = document.getElementById("ProjectDropdown");
+      const dropdown = bootstrap.Dropdown.getInstance(toggle);
+      if (dropdown)
+        dropdown.hide();
     }));
 
     this.addSVGEventHandlers();

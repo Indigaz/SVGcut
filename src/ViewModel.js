@@ -6,7 +6,7 @@
 /* global ko */
 /* global assert */
 
-import * as Constants from "./Constants.js";
+import { DEFAULT, MAX, MIN } from "./Constants.js";
 
 /**
  * Base class of all view models. There is a view model for each main panel
@@ -22,17 +22,31 @@ export class ViewModel {
    */
   unitConverter = undefined;
 
+  /**
+   * Create a validated observable for the given parameter id. Where the
+   * Constants tables define MIN/MAX limits for the parameter, the
+   * observable is extended with the matching knockout-validation rules
+   * (the _NULL variants allow the value to be left blank), and is
+   * seeded with the default from the DEFAULT table if there is one.
+   * @param {string} id parameter id, e.g. "TOOL_DIAMETER"
+   * @param {boolean} nullable true if the parameter may be left blank
+   * @return {observable} the validated observable
+   */
   limited(id, nullable) {
     const params = {};
+    // Note: MIN/MAX are gathered into a local table so that the limit
+    // lookup is a plain object access; importing the Constants namespace
+    // and indexing it dynamically cannot be statically validated.
+    const tables = { MIN, MAX };
     for (const field of [ "MIN", "MAX" ]) {
-      if (typeof Constants[field][id] !== "undefined") {
+      if (typeof tables[field][id] !== "undefined") {
         params[`${field}${nullable ? "_NULL" : ""}`] = ko.pureComputed(
-          () => this.unitConverter.fromUnits(Constants[field][id], "mm"));
+          () => this.unitConverter.fromUnits(tables[field][id], "mm"));
       }
     }
-    const obs = (typeof Constants.DEFAULT[id] !== "undefined")
+    const obs = (typeof DEFAULT[id] !== "undefined")
           ? ko.observable(
-            this.unitConverter.fromUnits(Constants.DEFAULT[id], "mm"))
+            this.unitConverter.fromUnits(DEFAULT[id], "mm"))
           : ko.observable();
     return obs.extend(params);
   }

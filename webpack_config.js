@@ -55,10 +55,6 @@ const IMPORT_MAP = {
     from: "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js",
     to: "bootstrap.min.js"
   },
-  "node_modules/bootstrap-slider/dist/bootstrap-slider.js": {
-    from: "node_modules/bootstrap-slider/dist/bootstrap-slider.min.js",
-    to: "bootstrap-slider.min.js"
-  },
   "node_modules/clipper-lib/clipper.js": {
     from: "node_modules/clipper-lib/clipper.js",
     to: "clipper-lib.js"
@@ -98,14 +94,6 @@ function processHTML(entry) {
     content = relink(
       "node_modules/bootstrap/dist/css/bootstrap.css",
       "bootstrap.min.css",
-      content);
-
-    copyFile(
-      "node_modules/bootstrap-slider/dist/css/bootstrap-slider.min.css",
-      "dist/bootstrap-slider.min.css");
-    content = relink(
-      "node_modules/bootstrap-slider/dist/css/bootstrap-slider.css",
-      "bootstrap-slider.min.css",
       content);
 
     copyFile("css/SVGcut.css", "dist/SVGcut.css");

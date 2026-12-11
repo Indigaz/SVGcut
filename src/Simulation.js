@@ -88,12 +88,6 @@ export class Simulation {
   #stopAt = { t: 0, x: 0, y: 0, z: 0, s: 0 };
 
   /**
-   * Where to stop the simulation (snapshot time)
-   * @member {number}
-   */
-  #stopAtTime = 0;
-
-  /**
    * gl shaders, initially mapped to shader type, will become the actual
    * shader during load
    * @member {object.<string,WebGLShader>}
