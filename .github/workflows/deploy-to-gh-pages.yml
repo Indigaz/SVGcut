@@ -1,4 +1,4 @@
-# Simple workflow for deploying SVG2Gcode to GitHub Pages
+# Simple workflow for deploying SVGcut to GitHub Pages
 name: Deploy static content to Pages
 
 on:
@@ -32,7 +32,7 @@ jobs:
       - name: Build
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 22
       - run: npm install
       - run: npm run build
       - name: Build and upload artifact
