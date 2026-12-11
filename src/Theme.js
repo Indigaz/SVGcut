@@ -88,6 +88,9 @@ export class Theme {
       "aria-pressed", theme === "dark" ? "true" : "false");
     this.#button.title = theme === "dark"
       ? "Switch to light mode" : "Switch to dark mode";
+    const label = document.getElementById("ThemeToggleLabel");
+    if (label)
+      label.textContent = theme === "dark" ? "Dark" : "Light";
   }
 
   /**

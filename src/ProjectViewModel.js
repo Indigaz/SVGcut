@@ -346,7 +346,7 @@ export class ProjectViewModel extends ViewModel {
       App.emptySVG();
       for (const model of Object.keys(App.models))
         App.models[model].reset();
-      this.projectName("New project");
+      this.projectName("SVGcut+");
       this.loadDefaults();
       //console.debug("Started new project");
     });
@@ -414,7 +414,7 @@ export class ProjectViewModel extends ViewModel {
     if (json.projectName && json.projectName !== DEFAULTS_PROJECT)
       this.updateObservable(json, 'projectName');
     else
-      this.projectName("New project");
+      this.projectName("SVGcut+");
   }
 }
 

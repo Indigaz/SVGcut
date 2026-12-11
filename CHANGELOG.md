@@ -28,6 +28,13 @@ All notable changes to this project are documented in this file.
   the newest entry, and colour-codes entries by severity. The existing
   clear button clears the visible alerts and the history together. The
   history is per-session; it is not saved with projects.
++ Application branding: a slim banner across the top of the page shows
+  "SVGcut+" with a scissors icon; the browser tab title and the
+  default project name read "SVGcut+" as well (previously "New
+  project"). The banner is theme-aware and the sidebars' scroll
+  allowance accounts for its height.
++ The theme toggle button carries a readable text label ("Light" /
+  "Dark") next to its sun/moon icon, updated with the theme.
 
 ## Unreleased — 2026-12-11
 
