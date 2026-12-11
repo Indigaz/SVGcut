@@ -6,9 +6,9 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
-+ Right sidebar reordered: the Messages pane is now the first card, so
-  the tutorial and alerts are visible immediately on first open;
-  Tool Defaults, Material and Approximation follow.
++ The Messages pane moved to the top of the left sidebar, so the
+  tutorial and alerts are visible immediately on first open; the
+  right sidebar holds Tool Defaults, Material and Approximation.
 + The sidebar columns now scroll independently (capped at the viewport
   height), so the application chrome fits on screen without
   page-level scrolling.
