@@ -373,13 +373,50 @@ export class SVGcut {
     const alp = document.getElementById("AlertPlaceholder");
     alp.prepend(alDiv);
 
+    this.#logMessage(s, alerttype);
+
     return alDiv;
+  }
+
+  /**
+   * Append a message to the history log in the Messages pane, so that
+   * messages can be re-read after the visible alerts have been cleared
+   * or have scrolled out of the way. The log is bounded (the oldest
+   * entries are dropped first) and kept in chronological order; the
+   * pane scrolls to the newest entry.
+   * @param {string} text the template-expanded message text
+   * @param {string} alerttype the bootstrap alert class, used for the
+   *   entry's severity colouring
+   */
+  #logMessage(text, alerttype) {
+    const history = document.getElementById("MessageHistory");
+    if (!history)
+      return;
+    const entry = document.createElement("div");
+    entry.classList.add("message-entry");
+    entry.classList.add(
+      "message-" + alerttype.replace("alert-", ""));
+    const time = document.createElement("span");
+    time.classList.add("message-time");
+    time.textContent = new Date().toLocaleTimeString();
+    const body = document.createElement("span");
+    body.classList.add("message-text");
+    body.innerHTML = text;
+    entry.append(time, body);
+    history.append(entry);
+    while (history.childElementCount > 200)
+      history.firstChild.remove();
+    history.scrollTop = history.scrollHeight;
   }
 
   clearAlerts() {
     const alerts = document.querySelectorAll(".alert");
     for (const alert of alerts)
       alert.remove();
+    // the history log is cleared along with the visible alerts
+    const history = document.getElementById("MessageHistory");
+    if (history)
+      history.textContent = "";
   }
 
   /**

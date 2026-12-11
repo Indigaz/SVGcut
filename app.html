@@ -219,12 +219,12 @@
           <span data-bind="text:projectChanged()?'*':''"></span>
           <span id="ProjectName" data-bind="text:projectName">New project</span>
         </div>
-        <div class="card" id="OperationsView">
+        <div class="card pane-operations" id="OperationsView">
           <!-- Bound to OperationsViewModel -->
           <div class="card-header">
             <h3 class="card-title">
               <a data-bs-toggle="collapse"
-                 href="#OperationsViewPane" class="nav-link">Operations</a>
+                 href="#OperationsViewPane" class="nav-link"><svg class="pane-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>Operations</a>
             </h3>
           </div>
           <div id="OperationsViewPane" class="collapse show">
@@ -504,12 +504,12 @@
           </div> <!-- /OperationsViewPane -->
         </div> <!-- /OperationsView -->
 
-        <div class="card" id="TabsView">
+        <div class="card pane-tabs" id="TabsView">
           <!-- Bound to TabsViewModel -->
           <div class="card-header">
             <h3 class="card-title">
               <a data-bs-toggle="collapse"
-                 href="#TabsViewPane" class="nav-link">Holding Tabs</a>
+                 href="#TabsViewPane" class="nav-link"><svg class="pane-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg>Holding Tabs</a>
             </h3>
           </div>
           <div id="TabsViewPane" class="collapse hide">
@@ -571,12 +571,12 @@
           </div> <!-- /TabsViewPane -->
         </div> <!-- /TabsView -->
 
-        <div class="card" id="GcodeGenerationView">
+        <div class="card pane-gcode" id="GcodeGenerationView">
           <!-- Bound to GcodeGenerationViewModel -->
           <div class="card-header">
             <h3 class="card-title">
               <a data-bs-toggle="collapse"
-                 href="#GcodeGenerationViewPane" class="nav-link">
+                 href="#GcodeGenerationViewPane" class="nav-link"><svg class="pane-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
                 Gcode Generation</a>
             </h3>
           </div>
@@ -894,12 +894,31 @@
 
       <!-- right column -->
       <div class="col-sm-3 sidebar-right">
-        <div class="card" id="ToolView">
+<div class="card pane-messages" id="Messages">
+          <!-- Bound to ProjectViewModel -->
+          <div class="card-header">
+            <h3 class="card-title d-inline-block">
+              <a data-bs-toggle="collapse"
+                 href="#MessagesPane" class="nav-link"><svg class="pane-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                Messages</a>
+            </h3>
+            <button id="MessagesClear"
+                    class="hover-help float-end"
+                    data-bind="click:App.clearAlerts()">&#9114;</button>
+          </div>
+          <div id="MessagesPane" class="collapse show">
+            <div class="card-body">
+              <div id="AlertPlaceholder"></div>
+              <div id="MessageHistory" class="message-history" aria-label="Message history"></div>
+            </div> <!-- /card-body -->
+          </div> <!-- /MessagesPane -->
+        </div> <!-- /Messages -->
+        <div class="card pane-tool" id="ToolView">
           <!-- Bound to ToolViewModel -->
           <div class="card-header">
             <h3 class="card-title">
               <a data-bs-toggle="collapse"
-                 href="#ToolViewPane" class="nav-link">
+                 href="#ToolViewPane" class="nav-link"><svg class="pane-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
                 Tool Defaults</a>
             </h3>
           </div>
@@ -1034,12 +1053,12 @@
           </div>
         </div>
 
-        <div class="card" id="MaterialView">
+        <div class="card pane-material" id="MaterialView">
           <!-- Bound to MaterialViewModel -->
           <div class="card-header">
             <h3 class="card-title">
               <a data-bs-toggle="collapse"
-                 href="#MaterialViewPane" class="nav-link">
+                 href="#MaterialViewPane" class="nav-link"><svg class="pane-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
                 Material
               </a>
             </h3>
@@ -1110,12 +1129,12 @@
           </div>
         </div>
 
-        <div class="card" id="ApproximationView">
+        <div class="card pane-approximation" id="ApproximationView">
           <!-- Bound to ApproximationViewModel  -->
           <div class="card-header">
             <h3 class="card-title">
               <a data-bs-toggle="collapse"
-                 href="#ApproximationViewPane" class="nav-link">
+                 href="#ApproximationViewPane" class="nav-link"><svg class="pane-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
                 Approximation
               </a>
             </h3>
@@ -1193,26 +1212,7 @@
           </div>
         </div>
 
-        <div class="card" id="Messages">
-          <!-- Bound to ProjectViewModel -->
-          <div class="card-header">
-            <h3 class="card-title" style="display:inline-block">
-              <a data-bs-toggle="collapse"
-                 href="#MessagesPane" class="nav-link">
-                Messages</a>
-            </h3>
-            <div style="float:right">
-              <button id="MessagesClear"
-                      class="hover-help"
-                      data-bind="click:App.clearAlerts()">&#9114;</button>
-            </div>
-          </div>
-          <div id="MessagesPane" class="collapse show">
-            <div class="card-body">
-              <div id="AlertPlaceholder"></div>
-            </div> <!-- /card-body -->
-          </div> <!-- /MessagesPane -->
-        </div> <!-- /Messages -->
+        
       </div>
     </div>
   </div>
@@ -1401,8 +1401,7 @@
         minimum. Larger values may produce spikes that are far slimmer
         than the tool diameter, so use with caution.
       </span>
-      <span name="MessagesClear" title="Clear Messages">
-        Clear the Messages pane.</span>
+      <span name="MessagesClear" title="Clear messages">Clear the messages shown above, along with the message history.</span>
     </div>
     <div id="Alerts">
       <span name="unsupportedSVG"><strong>$1.$2=$3</strong> is not supported; try Inkscape's <strong>Object to Path</strong> command.</span>

@@ -2,6 +2,33 @@
 
 All notable changes to this project are documented in this file.
 
+## Unreleased — 2026-12-11 (second pass: pane layout and message history)
+
+### Changed
+
++ Right sidebar reordered: the Messages pane is now the first card, so
+  the tutorial and alerts are visible immediately on first open;
+  Tool Defaults, Material and Approximation follow.
++ The sidebar columns now scroll independently (capped at the viewport
+  height), so the application chrome fits on screen without
+  page-level scrolling.
+
+### New
+
++ Each sidebar pane has its own accent colour (a coloured left edge)
+  and a small icon, so panes are easy to tell apart at a glance:
+  Operations (blue, scissors), Holding Tabs (amber, anchor), Gcode
+  Generation (green, code), Messages (orange, speech bubble), Tool
+  Defaults (violet, wrench), Material (teal, layers), Approximation
+  (cyan, curve). Dark mode uses lighter shades of the same hues.
++ Message history: every message shown through `App.showAlert()`
+  (including the tutorial steps) is now logged with a timestamp in the
+  Messages pane, so messages can be re-read after the visible alerts
+  have been dismissed. The log is capped at 200 entries, scrolls to
+  the newest entry, and colour-codes entries by severity. The existing
+  clear button clears the visible alerts and the history together. The
+  history is per-session; it is not saved with projects.
+
 ## Unreleased — 2026-12-11
 
 A review pass covering dark mode, UI modernisation, bug fixes, code
