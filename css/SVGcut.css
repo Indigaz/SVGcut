@@ -229,6 +229,24 @@ input[type="number"] {
   font-size: 0.85rem;
 }
 
+/* Toolbar row: the menus and selection pill share a flex row with the
+ * theme toggle, which is pinned to the right edge of the centre pane
+ * at every window width. Inside the navbar the toggle only lined up by
+ * coincidence — the navbar-nav does not stretch to fill the navbar, and
+ * at narrow widths its content pushed the button out of the pane. */
+.toolbar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.toolbar-row #Toolbar {
+  flex-grow: 1;
+  min-width: 0;
+}
+.toolbar-row #ThemeToggle {
+  flex-shrink: 0;
+}
+
 /* Sidebar panes scroll independently, so the application chrome always
  * fits the viewport without page-level scrolling. The banner above the
  * content takes ~36px; allow for it plus a small bottom margin. */

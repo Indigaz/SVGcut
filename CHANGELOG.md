@@ -38,6 +38,12 @@ All notable changes to this project are documented in this file.
   single constant (DEFAULT_PROJECT_NAME) in ProjectViewModel.
 + The theme toggle button carries a readable text label ("Light" /
   "Dark") next to its sun/moon icon, updated with the theme.
++ The theme toggle is now pinned to the right edge of the centre pane
+  at every window width. It moved out of the navbar's menu list into a
+  flex toolbar row: inside the navbar it only lined up by coincidence
+  (the navbar-nav does not stretch — at 1920px the button sat ~210px
+  short of the pane edge, and below ~1280px its content pushed the
+  button out of the pane entirely).
 
 ## Unreleased — 2026-12-11
 

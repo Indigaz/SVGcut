@@ -695,6 +695,7 @@
 
       <!-- Middle column -->
       <div id="Middle" class="col-sm-6">
+        <div class="toolbar-row">
         <nav id="Toolbar" class="navbar navbar-expand-sm" role="navigation">
           <!-- Bound to ProjectViewModel -->
           <ul class="navbar-nav">
@@ -867,8 +868,9 @@
               <div>closed</div>
             </li>
 
-            <li class="nav-item ms-auto">
-              <button type="button" id="ThemeToggle"
+          </ul>
+        </nav> <!-- /Toolbar -->
+        <button type="button" id="ThemeToggle"
                       class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center"
                       aria-pressed="false" aria-label="Toggle colour theme"
                       title="Toggle light/dark theme">
@@ -889,9 +891,7 @@
                 </svg>
                 <span class="theme-label" id="ThemeToggleLabel">Light</span>
               </button>
-            </li>
-          </ul>
-        </nav> <!-- /Toolbar -->
+      </div> <!-- /toolbar-row -->
 
         <!-- SVG views -->
         <div id="SVGPanel">
