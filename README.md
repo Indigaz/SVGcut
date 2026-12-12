@@ -1,9 +1,10 @@
-# <img src="/images/logo.svg" style="display:inline;width:32px;height:32px" /> SVGcut
+# <img src="/images/logo.svg" style="display:inline;width:32px;height:32px" /> SVGcut+
 
-<em>SVGcut is a fork of [`jscut`](https://github.com/tbfleming/jscut).
+<em>SVGcut+ is a fork of [`SVGcut`](https://github.com/cdot/SVGcut),
+which is a fork of [`jscut`](https://github.com/tbfleming/jscut).
 Development of `jscut` was abandoned in 2014, when the author moved on to other things.</em>
 
-SVGcut is a simple Computer Aided Manufacturing (CAM) application that
+SVGcut+ is a simple Computer Aided Manufacturing (CAM) application that
 runs in the browser. It takes SVG (Scalable Vector Graphics) files as
 inputs, and generates [Gcode](https://en.wikipedia.org/wiki/G-code) under interactive control. You can then
 save the Gcode for sending to your CNC machine using an application
@@ -13,21 +14,49 @@ of the capabilities of more sophisticated machines, such as tool
 swapping.
 
 No need to install anything, you can
-[run it in your browser](https://cdot.github.io/SVGcut/app.html).
+[run it in your browser](https://indigaz.github.io/SVGcut/app.html)
+(this fork, deployed from `master`; the
+[original SVGcut](https://cdot.github.io/SVGcut/app.html) also remains
+online).
 
-SVGcut is tested with Firefox 134.0.0, Inkscape 1.4, Candle2, and a
+SVGcut+ is tested with Firefox 134.0.0, Inkscape 1.4, Candle2, and a
 SainSmart Genmitsu 3018-PRO Router. If you want to contribute to
 development, see [DEVELOPING](DEVELOPING.md).
 
 ## Appearance
 
-SVGcut has light and dark themes. On first use it follows your
+SVGcut+ has light and dark themes. On first use it follows your
 browser/system colour scheme preference; use the theme toggle button at
 the right of the toolbar to switch manually, and your choice is
 remembered in this browser. The drawing surface stays light in both
 themes (like a sheet of paper on a desk), so imported artwork - which
 is usually black strokes on white - remains visible whatever theme the
 chrome is using.
+
+## Screenshots
+
+A complete flow - import, select, operation, simulation - plus the dark
+theme, all captured from the example `gear.svg`:
+
+<table>
+<tr>
+<td><img src="screenshots/01-import.png" width="480" alt="Import: the gear SVG loaded into the drawing panel"></td>
+<td><img src="screenshots/02-select.png" width="480" alt="Select: all six gear paths selected"></td>
+</tr>
+<tr>
+<td><img src="screenshots/03-operation.png" width="480" alt="Operation: an outline operation created on the selected paths"></td>
+<td><img src="screenshots/04-simulation-light.png" width="480" alt="Simulation: the generated toolpath, light theme"></td>
+</tr>
+<tr>
+<td><img src="screenshots/05-dark-mode.png" width="480" alt="Dark mode: the full application in the dark theme"></td>
+<td><img src="screenshots/06-simulation-dark.png" width="480" alt="Simulation in the dark theme"></td>
+</tr>
+</table>
+
+Sample files to try the app with are in [examples/](examples/): a
+mounting bracket, a flange gasket, a 12-tooth gear and an engraved
+nameplate - all drawn at final size in millimetres and verified with
+`File↘Import SVG`.
 
 ## Preparing your SVG
 
@@ -49,7 +78,7 @@ There are some limitations:
 machining, rather than converting your original to paths and losing
 all the nice features.
 
-<a href="https://cdot.github.io/SVGcut/app.html" target="_blank">Load SVGcut in your browser.</a>
+<a href="https://indigaz.github.io/SVGcut/app.html" target="_blank">Load SVGcut+ in your browser.</a>
 
 ## Tool
 
@@ -233,16 +262,25 @@ been extensively rewritten. Because `jscut` is GPL, so is SVGcut.
 
 + Copyright 2014 Todd Fleming
 + Copyright 2024-2025 Crawford Currie
++ Copyright 2026 Christian Brooks (SVGcut+ changes: dark mode, UI
+  modernisation, example files, bug fixes, build and tooling updates)
 
-SVGcut is free software: you can redistribute it and/or modify it
+SVGcut+ is a renamed fork of SVGcut. The rename does not change the
+licence: the project remains GNU GPL version 3 or later (see
+[COPYING](COPYING)), every copyright notice above is retained, and
+credit to the original authors is unchanged. The names `jscut`,
+`SVGcut` and `SVGcut+` identify the project's lineage; no trademark
+claim is made over the original names.
+
+SVGcut+ is free software: you can redistribute it and/or modify it
 under the terms of the GNU General Public License as published by the
 Free Software Foundation, either version 3 of the License, or (at your
 option) any later version.
 
-SVGcut is distributed in the hope that it will be useful, but WITHOUT
+SVGcut+ is distributed in the hope that it will be useful, but WITHOUT
 ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
 FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
 for more details.
 
 You should have received a copy of the GNU General Public License
-along with SVGcut. If not, see <http://www.gnu.org/licenses/>.
+along with SVGcut+. If not, see <http://www.gnu.org/licenses/>.
