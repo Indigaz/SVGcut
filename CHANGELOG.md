@@ -25,6 +25,9 @@ All notable changes to this project are documented in this file.
 + package.json: renamed `@cdot/svgcut` → `svgcut-plus`, with author,
   repository and homepage metadata (licence was already corrected to
   GPL-3.0-or-later in the first pass).
++ The deployed site gets an `index.html` redirect to `app.html`, so
+  the Pages root URL no longer 404s (upstream behaves the same way);
+  the repository homepage field now points at this fork's deployment.
 
 ## Unreleased — 2026-12-11 (second pass: pane layout and message history)
 

@@ -107,7 +107,10 @@ function processHTML(entry) {
 }
 
 fs.mkdir(`${__dirname}/dist`, { recursive: true })
-.then(() => processHTML("app"));
+.then(() => processHTML("app"))
+// The Pages site root gets a redirect to app.html (the site otherwise
+// has no index, so the root URL would 404).
+.then(() => copyFile("index.html", "dist/index.html"));
 
 // Webpacked code always has DISTRIBUTION
 const defines = {
