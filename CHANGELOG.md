@@ -2,6 +2,30 @@
 
 All notable changes to this project are documented in this file.
 
+## Unreleased — 2026-12-11 (third pass: docs, examples and screenshots)
+
+### Added
+
++ `examples/`: four sample SVG files to try the app with (mounting
+  bracket, flange gasket, 12-tooth gear, engraved nameplate), drawn at
+  final size in millimetres; all four verified through the real
+  `File↘Import SVG` path.
++ `screenshots/`: six captures of a complete import → select →
+  operation → simulation flow in both themes, embedded in the README.
+
+### Changed
+
++ README: the project is presented as SVGcut+, a fork of SVGcut
+  (Crawford Currie), itself a fork of jscut (Todd Fleming). The
+  LICENSE & COPYRIGHT section keeps every copyright notice (Todd
+  Fleming 2014, Crawford Currie 2024-2025) and adds Christian Brooks
+  2026 for the SVGcut+ changes, with an explicit note that the rename
+  does not change the GPL-3.0-or-later licence. Browser links now
+  point at this fork's GitHub Pages deployment.
++ package.json: renamed `@cdot/svgcut` → `svgcut-plus`, with author,
+  repository and homepage metadata (licence was already corrected to
+  GPL-3.0-or-later in the first pass).
+
 ## Unreleased — 2026-12-11 (second pass: pane layout and message history)
 
 ### Changed

@@ -1,8 +1,14 @@
 {
-	"name": "@cdot/svgcut",
-	"description": "Browser-based CAM application that generates Gcode from SVG files",
+	"name": "svgcut-plus",
+	"description": "SVGcut+ — browser-based CAM application that generates Gcode from SVG files (fork of SVGcut/jscut, GPL-3.0-or-later)",
 	"version": "1.0.0",
 	"license": "GPL-3.0-or-later",
+	"author": "Christian Brooks <indigaz@proton.me>",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Indigaz/SVGcut.git"
+	},
+	"homepage": "https://indigaz.github.io/SVGcut/app.html",
 	"type": "module",
 	"devDependencies": {
 		"@node-loader/import-maps": "^1.1.0",
